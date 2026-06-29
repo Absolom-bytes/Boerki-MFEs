@@ -1,0 +1,6 @@
+{
+  "name": "BOERki & EverySpark Orchestration",
+  "description": "A sophisticated state-driven multi-brand orchestration platform with network topology, SSO simulations, and live reconciliation grids.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

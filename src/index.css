@@ -1,0 +1,120 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-accent: var(--accent-color);
+  --color-accent-hover: var(--accent-hover);
+  --color-bg-base: var(--bg-base);
+  --color-bg-panel: var(--bg-panel);
+  --color-text-main: var(--text-main);
+  --color-text-muted: var(--text-muted);
+  --color-border-main: var(--border-main);
+  --color-border-accent: var(--border-accent);
+  
+  /* Compatible mapping to boerki-main design tokens */
+  --color-bg: var(--bg-base);
+  --color-ink: var(--text-main);
+  --color-glass: rgba(255, 255, 255, 0.05);
+  --color-accent-muted: var(--accent-hover);
+  
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  
+  --radius-sm: calc(0.125rem * var(--border-radius-factor, 1));
+  --radius-md: calc(0.375rem * var(--border-radius-factor, 1));
+  --radius-lg: calc(0.5rem * var(--border-radius-factor, 1));
+  --radius-xl: calc(0.75rem * var(--border-radius-factor, 1));
+  --radius-2xl: calc(1rem * var(--border-radius-factor, 1));
+}
+
+/* Dynamic Grayscale & Accent variables (Exactly 3 colors + Gray/Slate spectrum) */
+:root.theme-dark,
+.theme-dark {
+  --bg-base: #030712; /* Deep premium navy/slate rather than raw black */
+  --bg-panel: #0f172a; /* Cool dark slate panel */
+  --text-main: #f8fafc; /* Cool soft white text */
+  --text-muted: #94a3b8; /* Slate gray muted text */
+  --border-main: #1e293b; /* Premium slate border */
+}
+
+:root.theme-light,
+.theme-light {
+  --bg-base: #f1f5f9; /* Cool grayish blue light background */
+  --bg-panel: #ffffff; /* Premium white panel */
+  --text-main: #0f172a; /* Deep slate main text */
+  --text-muted: #475569; /* Slate gray muted text */
+  --border-main: #cbd5e1; /* Clear slate border */
+}
+
+/* Brand shell rules */
+.skin-boerki {
+  --accent-color: #38bdf8; /* Sky/Electric blue highlight from live screenshot */
+  --accent-hover: #0284c7;
+  --border-accent: rgba(56, 189, 248, 0.25);
+}
+
+.skin-everyspark {
+  --accent-color: #14b8a6; /* Vibrant Teal highlight */
+  --accent-hover: #0d9488;
+  --border-accent: rgba(20, 184, 166, 0.25);
+}
+
+/* Seamless CSS transitions across background colors, text colors, and borders */
+.theme-transition,
+.theme-transition * {
+  transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, shadow 0.4s ease, fill 0.4s ease, stroke 0.4s ease;
+}
+
+:root {
+  --accent-color: #38bdf8;
+  --accent-hover: #0284c7;
+  --border-accent: rgba(56, 189, 248, 0.25);
+  background-color: var(--bg-base);
+  color: var(--text-main);
+  transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background-color: var(--bg-base);
+  color: var(--text-main);
+  transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.95); opacity: 0.5; }
+  50% { transform: scale(1.1); opacity: 0.8; }
+  100% { transform: scale(0.95); opacity: 0.5; }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 3s infinite ease-in-out;
+}
+
+/* Custom Scrollbar for terminal logs */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.15);
+  border-radius: 2px;
+}
+.theme-light .custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+}
+
