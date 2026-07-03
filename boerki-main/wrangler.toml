@@ -6,4 +6,4 @@ pages_build_output_dir = "dist"
 # Add any non-sensitive environment variables here (optional)
 
 [build]
-command = "npm run build"
+command = "npx wrangler setup"
